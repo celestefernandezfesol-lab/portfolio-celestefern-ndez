@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celeste Fernández Fe | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coral: #E8633A;
+  --coral-light: #F5C4B3;
+  --coral-pale: #FAECE7;
+  --lime: #B6D44C;
+  --lime-dark: #7FA832;
+  --sky: #5BB8D4;
+  --sky-light: #C8E9F3;
+  --navy: #1A2340;
+  --navy-mid: #2E3A5A;
+  --cream: #FAF7F2;
+  --warm-white: #FFFDF9;
+  --text: #1A2340;
+  --muted: #6B7A99;
+  --pink: #E8739E;
+  --yellow: #F5C842;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 4rem;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232, 99, 58, 0.12);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--coral);
+  letter-spacing: -0.02em;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--coral); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(91,184,212,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 2rem 3.5rem 2rem 5rem;
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 80px);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--coral-pale);
+  border: 1px solid var(--coral-light);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--coral);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  width: fit-content;
+}
+.hero-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  background: var(--coral);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+  font-style: italic;
+  color: var(--coral);
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 420px;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+/* Botones: sin margin-top extra, apilados por el flex del padre */
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.btn-primary {
+  background: var(--coral);
+  color: white;
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover {
+  background: #D4522A;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(232,99,58,0.35);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--navy);
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: 1.5px solid rgba(26,35,64,0.2);
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-ghost:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+/* Stats: separados visualmente con borde */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(26,35,64,0.1);
+  flex-wrap: wrap;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--coral);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin-top: 5px;
+  line-height: 1.3;
+}
+
+/* Hero right: imagen/ilustración */
+.hero-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 3rem;
+}
+.hero-graphic {
+  position: relative;
+  width: 400px;
+  height: 460px;
+}
+.hero-blob {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--coral-pale) 0%, var(--sky-light) 100%);
+  border-radius: 62% 38% 55% 45% / 48% 60% 40% 52%;
+  animation: morphBlob 8s ease-in-out infinite;
+}
+@keyframes morphBlob {
+  0%,100% { border-radius: 62% 38% 55% 45% / 48% 60% 40% 52%; }
+  33%      { border-radius: 45% 55% 38% 62% / 60% 40% 55% 45%; }
+  66%      { border-radius: 55% 45% 62% 38% / 40% 55% 48% 60%; }
+}
+.hero-photo-placeholder {
+  position: absolute;
+  inset: 20px;
+  border-radius: 55% 45% 48% 52% / 52% 48% 55% 45%;
+  background: linear-gradient(160deg, var(--coral) 0%, var(--pink) 50%, var(--sky) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  animation: morphBlob 8s ease-in-out infinite reverse;
+}
+.hero-initials {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.2);
+  padding-bottom: 1rem;
+  letter-spacing: -0.05em;
+  user-select: none;
+}
+
+.floating-tag {
+  position: absolute;
+  background: white;
+  border-radius: 12px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.floating-tag.t1 { top: 40px; right: -10px; color: var(--coral); animation: floatA 4s ease-in-out infinite; }
+.floating-tag.t2 { bottom: 80px; left: -20px; color: var(--sky); animation: floatB 4s ease-in-out infinite 1.5s; }
+.floating-tag.t3 { top: 50%; right: -30px; color: var(--lime-dark); animation: floatA 4s ease-in-out infinite 0.8s; }
+
+@keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.tag-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.t1 .tag-dot { background: var(--coral); }
+.t2 .tag-dot { background: var(--sky); }
+.t3 .tag-dot { background: var(--lime-dark); }
+
+/* ── SECTIONS ── */
+section { padding: 6rem 5rem; }
+
+.section-tag {
+  display: inline-block;
+  background: var(--coral-pale);
+  color: var(--coral);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.2rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.section-title em { font-style: italic; color: var(--coral); }
+.section-lead {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 560px;
+  font-weight: 300;
+}
+
+/* ── SOBRE MÍ ── */
+#sobre-mi {
+  background: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+.about-highlight {
+  border-left: 3px solid var(--coral);
+  padding-left: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--navy);
+  font-weight: 400;
+  font-style: italic;
+  margin: 2rem 0;
+}
+.about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+.about-tag {
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1.5px solid;
+}
+.at-coral { border-color: var(--coral); color: var(--coral); background: var(--coral-pale); }
+.at-sky   { border-color: var(--sky);   color: #2A7A92;     background: var(--sky-light); }
+.at-lime  { border-color: var(--lime-dark); color: var(--lime-dark); background: #EEF5D0; }
+.at-pink  { border-color: var(--pink);  color: #B5447A;     background: #FCE8F1; }
+
+.about-visual { position: relative; }
+.about-card {
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 180px; height: 180px;
+  background: var(--coral-pale);
+  border-radius: 50%;
+}
+.about-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.likes-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.likes-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.likes-list li::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  flex-shrink: 0;
+}
+.rescataditos-card {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, var(--coral-pale), var(--sky-light));
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid var(--coral-light);
+}
+.rescataditos-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+.rescataditos-card p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── EXPERIENCIA ── */
+#experiencia {
+  background: var(--navy);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+#experiencia::before {
+  content: '';
+  position: absolute;
+  bottom: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(232,99,58,0.15) 0%, transparent 70%);
+}
+#experiencia .section-tag { background: rgba(232,99,58,0.2); color: var(--coral-light); }
+#experiencia .section-title { color: white; }
+#experiencia .section-lead { color: rgba(255,255,255,0.55); }
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.exp-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.exp-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(232,99,58,0.4);
+  transform: translateY(-4px);
+}
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+}
+.exp-card.c-coral::before  { background: var(--coral); }
+.exp-card.c-sky::before    { background: var(--sky); }
+.exp-card.c-lime::before   { background: var(--lime); }
+.exp-card.c-pink::before   { background: var(--pink); }
+.exp-card.c-yellow::before { background: var(--yellow); }
+
+.exp-period { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.75rem; }
+.exp-card.c-coral .exp-period  { color: var(--coral-light); }
+.exp-card.c-sky .exp-period    { color: var(--sky-light); }
+.exp-card.c-lime .exp-period   { color: #C8E96A; }
+.exp-card.c-pink .exp-period   { color: #F4B8D2; }
+.exp-card.c-yellow .exp-period { color: #FAE19A; }
+.exp-card.c-gray .exp-period   { color: rgba(255,255,255,0.4); }
+
+.exp-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+.exp-company { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 1.2rem; }
+.exp-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.exp-list li {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.65);
+  padding-left: 1rem;
+  position: relative;
+}
+.exp-list li::before { content: '→'; position: absolute; left: 0; font-size: 0.75rem; }
+.exp-card.c-coral .exp-list li::before  { color: var(--coral-light); }
+.exp-card.c-sky .exp-list li::before    { color: var(--sky-light); }
+.exp-card.c-lime .exp-list li::before   { color: #C8E96A; }
+.exp-card.c-pink .exp-list li::before   { color: #F4B8D2; }
+.exp-card.c-yellow .exp-list li::before { color: #FAE19A; }
+.exp-card.c-gray .exp-list li::before   { color: rgba(255,255,255,0.3); }
+
+/* ── HABILIDADES ── */
+#habilidades { background: var(--cream); }
+
+.skills-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+.skill-cat {
+  background: white;
+  border-radius: 20px;
+  padding: 1.75rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.25s;
+}
+.skill-cat:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.skill-cat-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+.sc-coral { background: var(--coral-pale); }
+.sc-sky   { background: var(--sky-light); }
+.sc-lime  { background: #EEF5D0; }
+.sc-pink  { background: #FCE8F1; }
+
+.skill-cat-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--navy);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.02em;
+}
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skill-pill {
+  font-size: 0.76rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  background: var(--cream);
+  color: var(--muted);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.skills-extra {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.extra-card {
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+}
+.extra-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+}
+.extra-card p, .extra-card li { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+.extra-card ul { list-style: none; }
+.ec-coral { background: var(--coral-pale); border: 1px solid var(--coral-light); }
+.ec-sky   { background: var(--sky-light);  border: 1px solid #A8D8EB; }
+.ec-lime  { background: #EEF5D0;           border: 1px solid #C8E070; }
+
+/* ── FORMACIÓN ── */
+#formacion { background: white; }
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3.5rem;
+}
+.edu-block { display: flex; flex-direction: column; gap: 1.5rem; }
+.edu-card { display: flex; gap: 1.25rem; align-items: flex-start; }
+.edu-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--coral);
+  flex-shrink: 0;
+  margin-top: 6px;
+  box-shadow: 0 0 0 4px var(--coral-pale);
+}
+.edu-dot.sky { background: var(--sky); box-shadow: 0 0 0 4px var(--sky-light); }
+.edu-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+.edu-place { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.6rem; }
+.edu-honors { display: flex; flex-direction: column; gap: 0.35rem; }
+.honor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--coral);
+  font-weight: 500;
+}
+.honor-badge::before { content: '★'; font-size: 0.7rem; }
+
+.courses-list { display: flex; flex-direction: column; gap: 0; }
+.course-item {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.course-name { font-size: 0.88rem; font-weight: 500; color: var(--navy); }
+.course-year {
+  font-size: 0.76rem;
+  color: var(--coral);
+  font-weight: 600;
+  background: var(--coral-pale);
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+}
+
+/* ── SERVICIOS ── */
+#servicios {
+  background: var(--coral);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+#servicios::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: -80px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+#servicios .section-tag { background: rgba(255,255,255,0.2); color: white; }
+#servicios .section-title { color: white; }
+#servicios .section-lead { color: rgba(255,255,255,0.7); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+.service-card {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.25s;
+  backdrop-filter: blur(4px);
+}
+.service-card:hover { background: rgba(255,255,255,0.2); transform: translateY(-4px); }
+.service-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.service-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.6rem;
+}
+.service-desc { font-size: 0.83rem; line-height: 1.65; color: rgba(255,255,255,0.7); }
+
+/* ── CONTACTO ── */
+#contacto {
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  padding: 1rem 1.25rem;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.25s;
+  color: var(--navy);
+}
+.contact-link:hover {
+  border-color: var(--coral);
+  transform: translateX(6px);
+  box-shadow: 0 8px 24px rgba(232,99,58,0.15);
+}
+.contact-link-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: var(--coral-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-link-text strong { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+.contact-link-text span  { font-size: 0.8rem; color: var(--muted); }
+
+.contact-visual {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  border-radius: 28px;
+  padding: 3rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.contact-visual::before {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: rgba(232,99,58,0.2);
+  border-radius: 50%;
+}
+.contact-cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.contact-cta-title em { color: var(--coral-light); font-style: italic; }
+.contact-cta-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 2rem;
+}
+.contact-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--coral);
+  color: white;
+  padding: 0.9rem 2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.25s;
+}
+.contact-cta-btn:hover { background: #D4522A; transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  padding: 2.5rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.8rem;
+}
+footer .footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* ── ANIMATIONS ── */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 2rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { display: none; }
+  .hero-left { padding: 6rem 2rem 3rem; }
+  section { padding: 4rem 2rem; }
+  #sobre-mi, #contacto { grid-template-columns: 1fr; gap: 2.5rem; }
+  .skills-header { grid-template-columns: 1fr; gap: 2rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .skills-extra { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CF</div>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-badge">Disponible para proyectos</div>
+
+    <h1 class="hero-title">
+      Celeste<br>Fernández Fe
+      <em>Digital Strategist</em>
+    </h1>
+
+    <p class="hero-subtitle">
+      Licenciada en Comunicación Social con más de 5 años construyendo marcas que no solo se ven — sino que posicionan. Especialista en estrategia digital, contenido audiovisual y campañas de paid media.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#contacto" class="btn-primary">Trabajemos juntos →</a>
+
+      <a href="#experiencia" class="btn-ghost">Ver experiencia</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Años de<br>experiencia</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">275%</div>
+        <div class="stat-label">Crecimiento<br>en Instagram</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Marcas<br>gestionadas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="hero-blob"></div>
+      <div class="hero-photo-placeholder">
+        <div class="hero-initials">CF</div>
+      </div>
+      <div class="floating-tag t1"><div class="tag-dot"></div>Meta Ads Expert</div>
+      <div class="floating-tag t2"><div class="tag-dot"></div>Content Creator</div>
+      <div class="floating-tag t3"><div class="tag-dot"></div>Social Media ↑275%</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div class="about-text fade-in">
+    <span class="section-tag">Quién soy</span>
+    <h2 class="section-title">Comunicación que <em>posiciona</em></h2>
+    <blockquote class="about-highlight">
+      "Mi pasión es transformar organizaciones: fortalecer su identidad, clarificar su mensaje y construir una presencia que las diferencie y conecte con las personas correctas."
+    </blockquote>
+    <p>Soy Celeste, Licenciada en Comunicación Social (UNSTA, mejor promedio de colación 2024). Mi enfoque une la solidez académica con la práctica real: desde gestionar la comunicación de un canal de televisión hasta diseñar estrategias de paid media para marcas nacionales e internacionales.</p>
+    <p>Me apasiona encontrar ángulos creativos que diferencian a una marca en mercados saturados. Esta visión estratégica también me llevó a co-fundar <strong>Rescataditos</strong>, una organización de rescate animal donde lidero desde la identidad de marca hasta la logística diaria.</p>
+    <div class="about-tags">
+      <span class="about-tag at-coral">Estrategia digital</span>
+      <span class="about-tag at-sky">Meta Ads</span>
+      <span class="about-tag at-lime">Contenido audiovisual</span>
+      <span class="about-tag at-pink">Personal branding</span>
+      <span class="about-tag at-coral">Community management</span>
+      <span class="about-tag at-sky">SEO</span>
+      <span class="about-tag at-lime">Power BI</span>
+      <span class="about-tag at-pink">Eventos corporativos</span>
+    </div>
+  </div>
+
+  <div class="about-visual fade-in">
+    <div class="about-card">
+      <h3 class="about-card-title">Algunas cosas que me gustan</h3>
+      <ul class="likes-list">
+        <li>La naturaleza y los espacios verdes</li>
+        <li>El café (y el mate, claro)</li>
+        <li>Leer libros en cualquier momento</li>
+        <li>Mis mascotas rescatadas</li>
+        <li>Los proyectos con propósito real</li>
+      </ul>
+    </div>
+    <div class="rescataditos-card">
+      <h4>🐾 Co-fundadora de Rescataditos</h4>
+      <p>Más de una década en rescate animal. Hoy gestiono la logística, la identidad de marca y la comunidad de una organización que ha albergado hasta 16 rescatados simultáneamente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <span class="section-tag">Trayectoria</span>
+  <h2 class="section-title" style="color:white;">Experiencia <em>profesional</em></h2>
+  <p class="section-lead">Más de 5 años construyendo presencia digital para marcas, medios y empresas de distintos sectores.</p>
+
+  <div class="exp-grid">
+    <div class="exp-card c-coral fade-in">
+      <div class="exp-period">Oct. 2025 – Actualidad</div>
+      <div class="exp-role">Comunicación Digital & Paid Media</div>
+      <div class="exp-company">Freelance · Remoto</div>
+      <ul class="exp-list">
+        <li>Gestión de campañas en Meta Ads para clientes nacionales e internacionales</li>
+        <li>Estrategias de contenido orientadas a conversión y crecimiento</li>
+        <li>Producción audiovisual alineada a objetivos comerciales</li>
+        <li>Identidad visual y lineamientos gráficos para marcas personales</li>
+      </ul>
+    </div>
+
+    <div class="exp-card c-sky fade-in">
+      <div class="exp-period">May. 2025 – Mar. 2026</div>
+      <div class="exp-role">Personal Branding & Digital Strategy</div>
+      <div class="exp-company">M&A Equipamientos</div>
+      <ul class="exp-list">
+        <li>Capacitaciones integrales a equipos de ventas en marca personal y Meta Ads</li>
+        <li>Gestión de procesos de selección de talento (RR. HH.)</li>
+        <li>Reportes semanales en Power BI y Looker Studio</li>
+        <li>Optimización de campañas orientadas a alcance y conversión</li>
+      </ul>
+    </div>
+
+    <div class="exp-card c-lime fade-in">
+      <div class="exp-period">Nov. 2024 – Abr. 2025</div>
+      <div class="exp-role">Comunicadora Social</div>
+      <div class="exp-company">Grupo Vanc</div>
+      <ul class="exp-list">
+        <li>Gestión integral de comunicación para grupo de tres empresas</li>
+        <li>Planificación de contenido y estrategia digital</li>
+        <li>Producción y coordinación de eventos corporativos</li>
+        <li>Atención al cliente y soporte comunicacional</li>
+      </ul>
+    </div>
+
+    <div class="exp-card c-pink fade-in">
+      <div class="exp-period">Nov. 2024 – Abr. 2025</div>
+      <div class="exp-role">Content Creator</div>
+      <div class="exp-company">Sincronía</div>
+      <ul class="exp-list">
+        <li>Contenido audiovisual para 6 marcas (La Pizzada, Possitano y más)</li>
+        <li>Edición de videos para Instagram, TikTok y campañas digitales</li>
+        <li>Planificación de calendarios y análisis de métricas</li>
+      </ul>
+    </div>
+
+    <div class="exp-card c-yellow fade-in">
+      <div class="exp-period">May. 2023 – Dic. 2023</div>
+      <div class="exp-role">Social Media & Estrategia Digital</div>
+      <div class="exp-company">Canal Ocho · Grupo Televisión El Litoral</div>
+      <ul class="exp-list">
+        <li>+275% de crecimiento en Instagram en menos de 6 meses</li>
+        <li>Optimización SEO y posicionamiento orgánico en WordPress</li>
+        <li>Fortalecimiento de identidad de marca y reestructuración interna</li>
+      </ul>
+    </div>
+
+    <div class="exp-card c-gray fade-in" style="border-color:rgba(255,255,255,0.06);">
+      <div class="exp-period">2021 – 2024</div>
+      <div class="exp-role">Otros antecedentes</div>
+      <div class="exp-company">Varios</div>
+      <ul class="exp-list">
+        <li>Community Manager y periodista · Enterate Noticias (2024)</li>
+        <li>Community Manager · Municipalidad de San Miguel de Tucumán (2023)</li>
+        <li>Community Manager · TEDx Yerba Buena (2022)</li>
+        <li>Periodista · Radio LV 7 (2021)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="skills-header">
+    <div class="fade-in">
+      <span class="section-tag">Skills</span>
+      <h2 class="section-title">Herramientas &amp; <em>habilidades</em></h2>
+    </div>
+    <p class="section-lead fade-in" style="padding-top:2rem;">Un perfil que une la creatividad del comunicador con la precisión del analista digital.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-icon sc-coral">📢</div>
+      <div class="skill-cat-name">Paid Media</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Meta Ads</span>
+        <span class="skill-pill">LinkedIn Ads</span>
+        <span class="skill-pill">X Ads</span>
+        <span class="skill-pill">Campañas de conversión</span>
+        <span class="skill-pill">Segmentación de audiencias</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-icon sc-sky">📊</div>
+      <div class="skill-cat-name">Analítica</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Google Analytics</span>
+        <span class="skill-pill">Looker Studio</span>
+        <span class="skill-pill">Power BI</span>
+        <span class="skill-pill">Reportes de performance</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-icon sc-lime">🎬</div>
+      <div class="skill-cat-name">Contenido Digital</div>
+      <div class="skill-pills">
+        <span class="skill-pill">CMS / WordPress</span>
+        <span class="skill-pill">SEO</span>
+        <span class="skill-pill">Estrategia de contenido</span>
+        <span class="skill-pill">Community management</span>
+        <span class="skill-pill">Edición audiovisual</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-icon sc-pink">💡</div>
+      <div class="skill-cat-name">Comunicación</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Branding</span>
+        <span class="skill-pill">Personal branding</span>
+        <span class="skill-pill">Gestión de crisis</span>
+        <span class="skill-pill">Planificación estratégica</span>
+        <span class="skill-pill">Capacitación de equipos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-extra">
+    <div class="extra-card ec-coral fade-in">
+      <h4>Idiomas</h4>
+      <ul>
+        <li>🇦🇷 Español — Nativo</li>
+        <li>🇬🇧 Inglés — B1</li>
+        <li>🇧🇷 Portugués — A2</li>
+      </ul>
+    </div>
+    <div class="extra-card ec-sky fade-in">
+      <h4>Logro destacado</h4>
+      <p>+275% de crecimiento en Instagram en menos de 6 meses trabajando en Canal Ocho, superando ampliamente el objetivo establecido.</p>
+    </div>
+    <div class="extra-card ec-lime fade-in">
+      <h4>Perfil</h4>
+      <p>Creativa, orientada a resultados, con experiencia en trabajo remoto y equipos multidisciplinarios nacionales e internacionales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORMACIÓN -->
+<section id="formacion">
+  <span class="section-tag">Educación</span>
+  <h2 class="section-title">Formación <em>académica</em></h2>
+
+  <div class="edu-grid">
+    <div class="edu-block fade-in">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--muted);font-weight:400;margin-bottom:0.25rem;">Títulos universitarios</h3>
+
+      <div class="edu-card">
+        <div class="edu-dot"></div>
+        <div>
+          <div class="edu-title">Lic. en Comunicación Social</div>
+          <div class="edu-place">UNSTA · Universidad del Norte Santo Tomás de Aquino · 2020–2024</div>
+          <div class="edu-honors">
+            <span class="honor-badge">Mejor promedio — Colación de Grados 2024</span>
+            <span class="honor-badge">Mejor ponencia — XI Jornadas Sociales UNSTA 2023</span>
+            <span class="honor-badge">Primera escolta de la Facultad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-dot sky"></div>
+        <div>
+          <div class="edu-title">Técnica en Periodismo</div>
+          <div class="edu-place">UNSTA · Universidad del Norte Santo Tomás de Aquino · 2020–2023</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-block fade-in">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--muted);font-weight:400;margin-bottom:0.25rem;">Cursos y certificaciones</h3>
+      <div class="courses-list">
+        <div class="course-item">
+          <span class="course-name">Marketing Digital — Digital Ad Expert</span>
+          <span class="course-year">2026</span>
+        </div>
+        <div class="course-item">
+          <span class="course-name">Coder Camp IA — Coder House</span>
+          <span class="course-year">2025</span>
+        </div>
+        <div class="course-item">
+          <span class="course-name">SEO y Content Marketing — Open Academy</span>
+          <span class="course-year">2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <span class="section-tag">Lo que ofrezco</span>
+  <h2 class="section-title">Servicios <em>disponibles</em></h2>
+  <p class="section-lead">Trabajo con marcas, emprendimientos y equipos que quieren crecer con estrategia, no con suerte.</p>
+
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <span class="service-icon">📱</span>
+      <div class="service-name">Community Management</div>
+      <p class="service-desc">Gestión integral de redes sociales con estrategia de contenido, calendario editorial y análisis de métricas para crecer de forma sostenida.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">🎯</span>
+      <div class="service-name">Campañas en Redes Sociales</div>
+      <p class="service-desc">Diseño y ejecución de campañas en Meta Ads, LinkedIn Ads y X Ads orientadas a alcance, leads y conversión.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">🎬</span>
+      <div class="service-name">Creación de Contenido</div>
+      <p class="service-desc">Producción de contenido audiovisual de calidad para Instagram, TikTok y campañas digitales alineado a la identidad de cada marca.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">📋</span>
+      <div class="service-name">Planes de Comunicación</div>
+      <p class="service-desc">Estrategia de comunicación interna y externa con objetivos claros, canales definidos y KPIs medibles.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">📈</span>
+      <div class="service-name">Análisis de Métricas</div>
+      <p class="service-desc">Reportes detallados en Looker Studio y Power BI para entender el rendimiento y tomar decisiones con datos reales.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">✨</span>
+      <div class="service-name">Análisis Comunicacional</div>
+      <p class="service-desc">Diagnóstico y plan estratégico para posicionar marcas, organizaciones o personas con coherencia e identidad digital.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="fade-in">
+    <span class="section-tag">Contacto</span>
+    <h2 class="section-title">¡Hablemos de tu <em>proyecto</em>!</h2>
+    <p class="section-lead">Disponible para proyectos freelance, colaboraciones y posiciones en equipos de comunicación y marketing.</p>
+    <div class="contact-links">
+      <a href="mailto:celestefernandezfesol@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉️</div>
+        <div class="contact-link-text">
+          <strong>Email</strong>
+          <span>celestefernandezfesol@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+543815166528" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        <div class="contact-link-text">
+          <strong>Teléfono / WhatsApp</strong>
+          <span>381 516 6528 · San Miguel de Tucumán</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/celestefernandezfe" target="_blank" class="contact-link">
+        <div class="contact-link-icon">💼</div>
+        <div class="contact-link-text">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/celestefernandezfe</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-visual fade-in">
+    <div class="contact-cta-title">Listo para crear algo <em>increíble</em> juntos</div>
+    <p class="contact-cta-text">Desde estrategias de contenido hasta campañas de paid media — trabajemos juntos para que tu marca deje huella en el mundo digital.</p>
+    <a href="mailto:celestefernandezfesol@gmail.com" class="contact-cta-btn">Escribime ahora →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Celeste Fernández Fe</div>
+  <div>Lic. en Comunicación Social · Digital Strategist · Tucumán, Argentina</div>
+  <div>© 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
